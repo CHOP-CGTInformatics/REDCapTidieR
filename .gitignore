@@ -13,3 +13,6 @@ vignettes/*.html
 vignettes/*.pdf
 README.html
 /scratch
+
+/.quarto/
+**/*.quarto_ipynb
