@@ -45,6 +45,20 @@ jobs:
           extra-packages: any::pkgdown, local::.
           needs: website
 
+      - name: Diagnose REDCap access - Temporary
+        shell: Rscript {0}
+        run: |
+          stopifnot(
+            nzchar(Sys.getenv("REDCAP_URI")),
+            nzchar(Sys.getenv("SUPERHEROES_REDCAP_API"))
+          )
+          print(packageVersion("REDCapR"))
+          result <- REDCapR::redcap_version(
+            redcap_uri = Sys.getenv("REDCAP_URI"),
+            token = Sys.getenv("SUPERHEROES_REDCAP_API")
+          )
+          print(result)
+
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
         shell: Rscript {0}
