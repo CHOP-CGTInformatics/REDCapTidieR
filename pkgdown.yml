@@ -1,5 +1,5 @@
 pandoc: 3.8.3
-pkgdown: 2.2.0
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   articles/diving_deeper: diving_deeper.html
@@ -7,7 +7,7 @@ articles:
   glossary: glossary.html
   articles/labelled: labelled.html
   REDCapTidieR: REDCapTidieR.html
-last_built: 2026-06-11T20:47Z
+last_built: 2026-12-22T14:39Z
 urls:
   reference: https://chop-cgtinformatics.github.io/REDCapTidieR/reference
   article: https://chop-cgtinformatics.github.io/REDCapTidieR/articles
