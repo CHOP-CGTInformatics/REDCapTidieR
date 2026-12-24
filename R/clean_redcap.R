@@ -41,10 +41,9 @@ clean_redcap <- function(
   events_by_form <- if (longitudinal) split(linked_arms$unique_event_name, linked_arms$form)
   keep_arm <- longitudinal && any(str_detect(linked_arms$unique_event_name, "arm_2"))
 
-  # Compute the shared longitudinal keys on first use and reuse them across forms,
-  # avoiding a full pass over the export for each form. Deferring the calculation
-  # preserves validation order and skips the work if every form needs its own keys.
-  delayedAssign("longitudinal_data", add_partial_keys(db_data, var = .data$redcap_event_name))
+  longitudinal_data <- if (longitudinal) {
+    add_partial_keys(db_data, var = .data$redcap_event_name)
+  }
 
   extract_group <- function(forms, repeating, keyed_data, mixed_by_form) {
     tibble(
