@@ -321,16 +321,16 @@ test_that("clean_redcap with mixed structure works", {
 
   # Check redcap_data contents for mixed and nonrepeating structure
   expected_mixed_data <- tibble::tribble(
-    ~record_id, ~redcap_event, ~redcap_form_instance, ~mixed_structure_1, ~form_status_complete,
-    1, "event_1", 1, "Mixed Nonrepeat 1", 0,
-    1, "event_2", 1, "Mixed Repeat 1", 0,
-    1, "event_2", 2, "Mixed Repeat 2", 0
+    ~record_id , ~redcap_event , ~redcap_form_instance , ~mixed_structure_1  , ~form_status_complete ,
+             1 , "event_1"     ,                     1 , "Mixed Nonrepeat 1" ,                     0 ,
+             1 , "event_2"     ,                     1 , "Mixed Repeat 1"    ,                     0 ,
+             1 , "event_2"     ,                     2 , "Mixed Repeat 2"    ,                     0
   )
 
   expected_nonrepeat_data <- tibble::tribble(
-    ~record_id, ~redcap_event, ~nonrepeat_1, ~form_status_complete,
-    1, "event_1", "Nonrepeat 1", 0,
-    1, "event_2", "Nonrepeat 2", 0
+    ~record_id , ~redcap_event , ~nonrepeat_1  , ~form_status_complete ,
+             1 , "event_1"     , "Nonrepeat 1" ,                     0 ,
+             1 , "event_2"     , "Nonrepeat 2" ,                     0
   )
 
   expect_equal(
@@ -377,41 +377,38 @@ test_that("longitudinal nonrepeating instruments retain event and arm keys", {
   )
 })
 
-test_that(
-  "longitudinal nonrepeating instruments omit the arm key for a single arm",
-  {
-    ## Check longitudinal structure without arms ----
-    out <- clean_redcap(
-      db_data = db_data_long_noarms,
-      db_metadata = db_metadata_long_noarms,
-      form_structure = tibble(redcap_form_name = "nonrepeated", structure = "nonrepeating"),
-      linked_arms = linked_arms_long_noarms
-    )$redcap_data[[1]]
+test_that("longitudinal nonrepeating instruments omit the arm key for a single arm", {
+  ## Check longitudinal structure without arms ----
+  out <- clean_redcap(
+    db_data = db_data_long_noarms,
+    db_metadata = db_metadata_long_noarms,
+    form_structure = tibble(redcap_form_name = "nonrepeated", structure = "nonrepeating"),
+    linked_arms = linked_arms_long_noarms
+  )$redcap_data[[1]]
 
-    # Check general structure
-    expect_true(is_tibble(out))
+  # Check general structure
+  expect_true(is_tibble(out))
 
-    # Check last columns are form_status_complete
-    expect_true(
-      names(out[, ncol(out)]) == "form_status_complete"
-    )
+  # Check last columns are form_status_complete
+  expect_true(
+    names(out[, ncol(out)]) == "form_status_complete"
+  )
 
-    # Check for expected longitudinal arms columns
-    expect_true(
-      "redcap_event" %in% names(out)
-    )
+  # Check for expected longitudinal arms columns
+  expect_true(
+    "redcap_event" %in% names(out)
+  )
 
-    # Check partial keys are filled out
-    expect_false(
-      any(is.na(c(out$record_id, out$redcap_event)))
-    )
+  # Check partial keys are filled out
+  expect_false(
+    any(is.na(c(out$record_id, out$redcap_event)))
+  )
 
-    # Check columns expected to be missing aren't included
-    expect_false(
-      any(c("redcap_repeat_instrument", "redcap_form_instance", "redcap_arm") %in% names(out))
-    )
-  }
-)
+  # Check columns expected to be missing aren't included
+  expect_false(
+    any(c("redcap_repeat_instrument", "redcap_form_instance", "redcap_arm") %in% names(out))
+  )
+})
 
 test_that("longitudinal repeating instruments retain event, arm, and form instance keys", {
   ## Check longitudinal structure with arms ----
@@ -508,16 +505,26 @@ test_that("survey and data access group fields follow project-specific row rules
   expect_identical(
     longitudinal$redcap_data[[1]],
     tibble(
-      id = 5L, redcap_event = "visit", redcap_arm = "1b", redcap_form_instance = 1L,
-      redcap_data_access_group = "group", repeat_value = "repeat", form_status_complete = 2L
+      id = 5L,
+      redcap_event = "visit",
+      redcap_arm = "1b",
+      redcap_form_instance = 1L,
+      redcap_data_access_group = "group",
+      repeat_value = "repeat",
+      form_status_complete = 2L
     )
   )
   expect_identical(
     longitudinal$redcap_data[[2]],
     tibble(
-      id = 1L, redcap_event = "visit", redcap_arm = "1b", redcap_event_instance = 1L,
-      redcap_data_access_group = "group", visit_value = NA_character_,
-      redcap_survey_identifier = "survey", redcap_survey_timestamp = visit_timestamp,
+      id = 1L,
+      redcap_event = "visit",
+      redcap_arm = "1b",
+      redcap_event_instance = 1L,
+      redcap_data_access_group = "group",
+      visit_value = NA_character_,
+      redcap_survey_identifier = "survey",
+      redcap_survey_timestamp = visit_timestamp,
       form_status_complete = 2L
     )
   )
@@ -540,8 +547,11 @@ test_that("survey and data access group fields follow project-specific row rules
   expect_identical(
     classic$redcap_data[[2]],
     tibble(
-      id = 3:4, redcap_data_access_group = c("group", NA), visit_value = c("unmapped", NA),
-      redcap_survey_identifier = rep("survey", 2), redcap_survey_timestamp = rep(visit_timestamp, 2),
+      id = 3:4,
+      redcap_data_access_group = c("group", NA),
+      visit_value = c("unmapped", NA),
+      redcap_survey_identifier = rep("survey", 2),
+      redcap_survey_timestamp = rep(visit_timestamp, 2),
       form_status_complete = rep(2L, 2)
     )
   )
@@ -597,9 +607,12 @@ test_that("mixed instruments independently retain rows from a shared repeating e
 
   out <- clean_redcap(data, metadata, forms, linked_arms = event_mapping, allow_mixed_structure = TRUE)
   expected <- tibble(
-    id = c(1L, 1L), redcap_event = c("together", "separate"),
-    redcap_form_instance = c(NA_real_, 1), redcap_event_instance = c(1, NA_real_),
-    first_value = c("first together", "first separately"), form_status_complete = c(2L, 2L)
+    id = c(1L, 1L),
+    redcap_event = c("together", "separate"),
+    redcap_form_instance = c(NA_real_, 1),
+    redcap_event_instance = c(1, NA_real_),
+    first_value = c("first together", "first separately"),
+    form_status_complete = c(2L, 2L)
   )
   expect_identical(out$redcap_data[[1]], expected)
 

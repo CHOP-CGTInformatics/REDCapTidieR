@@ -59,11 +59,11 @@ If not specified, REDCap will assume no end time.}
 \item{suppress_redcapr_messages}{A logical to control whether to suppress messages
 from REDCapR API calls. Default \code{TRUE}.}
 
-\item{col_types}{A \code{\link[readr:cols]{readr::cols()}} object passed internally to \code{\link[readr:read_delim]{readr::read_csv()}}. Optional.
+\item{col_types}{A \code{\link[readr:cols]{readr::cols()}} object passed internally to \code{\link[readr:read_csv]{readr::read_csv()}}. Optional.
 See "Using \code{col_types}" for more information.}
 
 \item{guess_max}{A positive \link[base:numeric]{base::numeric} value
-passed to \code{\link[readr:read_delim]{readr::read_csv()}} that specifies the maximum number of records to
+passed to \code{\link[readr:read_csv]{readr::read_csv()}} that specifies the maximum number of records to
 use for guessing column types. Default \code{Inf}.}
 
 \item{allow_mixed_structure}{A logical to allow for support of mixed repeating/non-repeating
@@ -108,7 +108,7 @@ where one tibble represents the data from one instrument.
 
 \subsection{Using \code{col_types}}{
 
-REDCapR and REDCapTidieR use \link[readr:read_delim]{readr::read_csv} to to intelligently guess the data types of the
+REDCapR and REDCapTidieR use \link[readr:read_csv]{readr::read_csv} to to intelligently guess the data types of the
 block matrix. While REDCapTidieR makes some minor assumptions and manipulations to
 the final outputs, in some scenarios fringe issues may result in incorrectly
 assumed data types.

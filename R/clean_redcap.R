@@ -32,7 +32,9 @@ clean_redcap <- function(
     repeating = filter(form_structure, .data$structure %in% c("repeating", "mixed")),
     nonrepeating = filter(form_structure, .data$structure == "nonrepeating")
   )
-  if (nrow(form_groups$repeating) + nrow(form_groups$nonrepeating) == 0L) {
+  has_repeating_forms <- nrow(form_groups$repeating) > 0L
+  has_nonrepeating_forms <- nrow(form_groups$nonrepeating) > 0L
+  if (!has_repeating_forms && !has_nonrepeating_forms) {
     return(tibble(redcap_form_name = form_structure$redcap_form_name[0], redcap_data = list(), structure = character()))
   }
 
@@ -40,70 +42,54 @@ clean_redcap <- function(
   events_by_form <- if (longitudinal) split(linked_arms$unique_event_name, linked_arms$form)
   keep_arm <- longitudinal && any(str_detect(linked_arms$unique_event_name, "arm_2"))
 
-  longitudinal_data <- if (longitudinal) {
-    add_partial_keys(db_data, var = .data$redcap_event_name)
+  if (longitudinal) {
+    repeating_data <- nonrepeating_data <- add_partial_keys(db_data, var = .data$redcap_event_name)
+  } else {
+    repeating_data <- if (has_repeating_forms) add_partial_keys(db_data)
+    nonrepeating_data <- if (has_nonrepeating_forms) {
+      nonrepeating_rows <- if (has_repeat_instances) {
+        filter(db_data, is.na(.data$redcap_repeat_instance))
+      } else {
+        db_data
+      }
+      add_partial_keys(nonrepeating_rows)
+    }
   }
 
-  extract_group <- function(forms, repeating, keyed_data, mixed_by_form) {
-    tibble(
-      redcap_form_name = forms$redcap_form_name,
-      redcap_data = map(forms$redcap_form_name, function(form_name) {
+  mixed_by_form <- NULL
+  if (longitudinal && has_repeating_forms) {
+    if (allow_mixed_structure) {
+      mixed_by_form <- get_mixed_fields_by_form(db_data, db_metadata)
+    } else {
+      check_repeat_and_nonrepeat(db_data)
+    }
+  }
+
+  forms <- bind_rows(form_groups$repeating, form_groups$nonrepeating)
+  tibble(
+    redcap_form_name = forms$redcap_form_name,
+    redcap_data = map2(
+      forms$redcap_form_name,
+      forms$structure,
+      function(form_name, structure) {
+        repeating <- structure != "nonrepeating"
+
         get_instrument_data(
           form_name = form_name,
           db_data = db_data,
           fields = fields_by_form[[form_name]],
-          keyed_data = keyed_data,
+          keyed_data = if (repeating) repeating_data else nonrepeating_data,
           repeating = repeating,
           longitudinal = longitudinal,
           events = events_by_form[[form_name]],
           keep_arm = keep_arm,
           has_repeat_instances = has_repeat_instances,
-          mixed_fields = mixed_by_form[[form_name]]
+          mixed_fields = if (repeating) mixed_by_form[[form_name]]
         )
-      }),
-      structure = forms$structure
-    )
-  }
-
-  cleaned <- list()
-  for (group in names(form_groups)) {
-    forms <- form_groups[[group]]
-    if (nrow(forms) == 0L) {
-      next
-    }
-
-    repeating <- group == "repeating"
-    mixed_by_form <- NULL
-    if (longitudinal && repeating) {
-      if (allow_mixed_structure) {
-        mixed_by_form <- get_mixed_fields_by_form(db_data, db_metadata)
-      } else {
-        check_repeat_and_nonrepeat(db_data)
       }
-    }
-
-    cleaned[[group]] <- extract_group(
-      forms,
-      repeating,
-      keyed_data = if (longitudinal) longitudinal_data else get_classic_keyed_data(db_data, repeating),
-      mixed_by_form = mixed_by_form
-    )
-  }
-
-  rbind(cleaned$repeating, cleaned$nonrepeating)
-}
-
-#' @title Derive classic instrument keys
-#' @description Remove raw repeat rows for nonrepeating forms before deriving keys.
-#' @param db_data A classic REDCap export.
-#' @param repeating Whether the instruments repeat.
-#' @returns A data frame with partial keys.
-#' @noRd
-get_classic_keyed_data <- function(db_data, repeating) {
-  if (!repeating && db_has_repeat_forms(db_data)) {
-    db_data <- filter(db_data, is.na(.data$redcap_repeat_instance))
-  }
-  add_partial_keys(db_data)
+    ),
+    structure = forms$structure
+  )
 }
 
 #' @title Extract a single REDCap instrument
