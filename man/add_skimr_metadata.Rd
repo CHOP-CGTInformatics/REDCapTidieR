@@ -18,7 +18,7 @@ a supertibble output from \code{read_readcap}.
 }
 \details{
 For more information on the default metrics provided, check the
-\link[skimr:get_default_skimmers]{skimr::get_default_skimmer_names} documentation.
+\link[skimr:get_default_skimmer_names]{skimr::get_default_skimmer_names} documentation.
 }
 \examples{
 superheroes_supertbl

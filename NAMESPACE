@@ -15,149 +15,178 @@ export(fmt_strip_whitespace)
 export(make_labelled)
 export(read_redcap)
 export(write_redcap_xlsx)
-importFrom(REDCapR,redcap_arm_export)
-importFrom(REDCapR,redcap_dag_read)
-importFrom(REDCapR,redcap_event_instruments)
-importFrom(REDCapR,redcap_event_read)
-importFrom(REDCapR,redcap_instrument_repeating)
-importFrom(REDCapR,redcap_instruments)
-importFrom(REDCapR,redcap_metadata_read)
-importFrom(REDCapR,redcap_read_oneshot)
-importFrom(REDCapR,sanitize_token)
-importFrom(checkmate,assert_character)
-importFrom(checkmate,assert_data_frame)
-importFrom(checkmate,check_character)
-importFrom(checkmate,check_choice)
-importFrom(checkmate,check_environment)
-importFrom(checkmate,check_logical)
-importFrom(checkmate,check_posixct)
-importFrom(checkmate,expect_character)
-importFrom(checkmate,expect_double)
-importFrom(checkmate,expect_factor)
-importFrom(checkmate,expect_logical)
-importFrom(cli,cli_abort)
-importFrom(cli,cli_fmt)
-importFrom(cli,cli_text)
-importFrom(cli,cli_vec)
-importFrom(cli,cli_warn)
-importFrom(cli,qty)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,across)
-importFrom(dplyr,anti_join)
-importFrom(dplyr,bind_cols)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,case_when)
-importFrom(dplyr,coalesce)
-importFrom(dplyr,cur_column)
-importFrom(dplyr,distinct)
-importFrom(dplyr,filter)
-importFrom(dplyr,first)
-importFrom(dplyr,group_by)
-importFrom(dplyr,if_any)
-importFrom(dplyr,if_else)
-importFrom(dplyr,left_join)
-importFrom(dplyr,mutate)
-importFrom(dplyr,n_distinct)
-importFrom(dplyr,nth)
-importFrom(dplyr,pull)
-importFrom(dplyr,recode)
-importFrom(dplyr,relocate)
-importFrom(dplyr,rename)
-importFrom(dplyr,right_join)
-importFrom(dplyr,row_number)
-importFrom(dplyr,rowwise)
-importFrom(dplyr,select)
-importFrom(dplyr,slice)
-importFrom(dplyr,summarise)
-importFrom(dplyr,ungroup)
+importFrom(REDCapR,
+  redcap_arm_export,
+  redcap_dag_read,
+  redcap_event_instruments,
+  redcap_event_read,
+  redcap_instrument_repeating,
+  redcap_instruments,
+  redcap_metadata_read,
+  redcap_read_oneshot,
+  sanitize_token
+)
+importFrom(checkmate,
+  assert_character,
+  assert_data_frame,
+  check_character,
+  check_choice,
+  check_environment,
+  check_logical,
+  check_posixct,
+  expect_character,
+  expect_double,
+  expect_factor,
+  expect_logical
+)
+importFrom(cli,
+  cli_abort,
+  cli_fmt,
+  cli_text,
+  cli_vec,
+  cli_warn,
+  qty
+)
+importFrom(dplyr,
+  "%>%",
+  across,
+  anti_join,
+  bind_cols,
+  bind_rows,
+  case_when,
+  coalesce,
+  cur_column,
+  distinct,
+  filter,
+  first,
+  group_by,
+  if_any,
+  if_else,
+  left_join,
+  mutate,
+  n_distinct,
+  nth,
+  pull,
+  recode,
+  relocate,
+  rename,
+  right_join,
+  row_number,
+  rowwise,
+  select,
+  slice,
+  summarise,
+  ungroup
+)
 importFrom(forcats,fct_inorder)
 importFrom(formattable,percent)
 importFrom(lobstr,obj_size)
-importFrom(lubridate,is.Date)
-importFrom(lubridate,is.POSIXt)
-importFrom(lubridate,is.difftime)
-importFrom(lubridate,is.period)
+importFrom(lubridate,
+  is.Date,
+  is.POSIXt,
+  is.difftime,
+  is.period
+)
 importFrom(pillar,tbl_sum)
-importFrom(purrr,compose)
-importFrom(purrr,discard)
-importFrom(purrr,flatten_chr)
-importFrom(purrr,map)
-importFrom(purrr,map2)
-importFrom(purrr,map2_chr)
-importFrom(purrr,map_chr)
-importFrom(purrr,map_int)
-importFrom(purrr,map_lgl)
-importFrom(purrr,pluck)
-importFrom(purrr,pmap)
-importFrom(purrr,pmap_chr)
-importFrom(purrr,reduce)
-importFrom(purrr,some)
-importFrom(readr,parse_character)
-importFrom(readr,parse_date)
-importFrom(readr,parse_datetime)
-importFrom(readr,parse_double)
-importFrom(readr,parse_integer)
-importFrom(readr,parse_logical)
-importFrom(readr,parse_time)
-importFrom(rlang,"!!!")
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(rlang,abort)
-importFrom(rlang,as_closure)
-importFrom(rlang,as_label)
-importFrom(rlang,caller_arg)
-importFrom(rlang,caller_env)
-importFrom(rlang,catch_cnd)
-importFrom(rlang,check_installed)
-importFrom(rlang,cnd_muffle)
-importFrom(rlang,current_call)
-importFrom(rlang,current_env)
-importFrom(rlang,enexpr)
-importFrom(rlang,enquo)
-importFrom(rlang,env_poke)
-importFrom(rlang,eval_tidy)
-importFrom(rlang,expr)
-importFrom(rlang,get_env)
-importFrom(rlang,global_env)
-importFrom(rlang,is_atomic)
-importFrom(rlang,is_bare_formula)
-importFrom(rlang,is_bare_list)
-importFrom(rlang,is_installed)
-importFrom(rlang,new_environment)
-importFrom(rlang,quo_get_expr)
-importFrom(rlang,quo_name)
-importFrom(rlang,sym)
-importFrom(rlang,syms)
-importFrom(rlang,try_fetch)
-importFrom(rlang,zap)
-importFrom(stats,na.omit)
-importFrom(stats,setNames)
+importFrom(purrr,
+  compose,
+  discard,
+  flatten_chr,
+  map,
+  map2,
+  map2_chr,
+  map_chr,
+  map_int,
+  map_lgl,
+  pluck,
+  pmap,
+  pmap_chr,
+  reduce,
+  some
+)
+importFrom(readr,
+  parse_character,
+  parse_date,
+  parse_datetime,
+  parse_double,
+  parse_integer,
+  parse_logical,
+  parse_time
+)
+importFrom(rlang,
+  "!!!",
+  ":=",
+  .data,
+  .env,
+  abort,
+  as_closure,
+  as_label,
+  caller_arg,
+  caller_env,
+  catch_cnd,
+  check_installed,
+  cnd_muffle,
+  current_call,
+  current_env,
+  enexpr,
+  enquo,
+  env_poke,
+  eval_tidy,
+  expr,
+  get_env,
+  global_env,
+  is_atomic,
+  is_bare_formula,
+  is_bare_list,
+  is_installed,
+  new_environment,
+  quo_get_expr,
+  quo_name,
+  sym,
+  syms,
+  try_fetch,
+  zap
+)
+importFrom(stats,
+  na.omit,
+  setNames
+)
 importFrom(stringi,stri_split_fixed)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_ends)
-importFrom(stringr,str_replace)
-importFrom(stringr,str_replace_all)
-importFrom(stringr,str_squish)
-importFrom(stringr,str_trim)
-importFrom(stringr,str_trunc)
-importFrom(tibble,as_tibble)
-importFrom(tibble,is_tibble)
-importFrom(tibble,tibble)
-importFrom(tidyr,complete)
-importFrom(tidyr,fill)
-importFrom(tidyr,nest)
-importFrom(tidyr,pivot_wider)
-importFrom(tidyr,separate_wider_delim)
-importFrom(tidyr,unite)
-importFrom(tidyr,unnest)
-importFrom(tidyr,unnest_wider)
-importFrom(tidyselect,all_of)
-importFrom(tidyselect,any_of)
-importFrom(tidyselect,ends_with)
-importFrom(tidyselect,eval_select)
-importFrom(tidyselect,everything)
-importFrom(tidyselect,matches)
-importFrom(tidyselect,starts_with)
-importFrom(tidyselect,where)
-importFrom(vctrs,vec_ptype)
-importFrom(vctrs,vec_ptype_abbr)
+importFrom(stringr,
+  str_detect,
+  str_ends,
+  str_replace,
+  str_replace_all,
+  str_squish,
+  str_trim,
+  str_trunc
+)
+importFrom(tibble,
+  as_tibble,
+  is_tibble,
+  tibble
+)
+importFrom(tidyr,
+  complete,
+  fill,
+  nest,
+  pivot_wider,
+  separate_wider_delim,
+  unite,
+  unnest,
+  unnest_wider
+)
+importFrom(tidyselect,
+  all_of,
+  any_of,
+  ends_with,
+  eval_select,
+  everything,
+  matches,
+  starts_with,
+  where
+)
+importFrom(vctrs,
+  vec_ptype,
+  vec_ptype_abbr
+)
