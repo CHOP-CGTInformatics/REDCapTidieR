@@ -66,12 +66,8 @@ clean_redcap <- function(
     )
   }
 
-  # Keep the old validation order. Classic projects process repeating forms first.
-  # Reverse the groups for longitudinal projects so nonrepeating extraction errors
-  # still surface before mixed-structure validation for the repeating group.
-  processing_order <- if (longitudinal) rev(names(form_groups)) else names(form_groups)
   cleaned <- list()
-  for (group in processing_order) {
+  for (group in names(form_groups)) {
     forms <- form_groups[[group]]
     if (nrow(forms) == 0L) {
       next
