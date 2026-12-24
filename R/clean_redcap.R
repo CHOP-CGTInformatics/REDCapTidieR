@@ -28,9 +28,8 @@ clean_redcap <- function(
 
   longitudinal <- !is.null(linked_arms)
   has_repeat_instances <- db_has_repeat_forms(db_data)
-  repeat_structures <- if (longitudinal) c("repeating", "mixed") else "repeating"
   form_groups <- list(
-    repeating = filter(form_structure, .data$structure %in% repeat_structures),
+    repeating = filter(form_structure, .data$structure %in% c("repeating", "mixed")),
     nonrepeating = filter(form_structure, .data$structure == "nonrepeating")
   )
   if (nrow(form_groups$repeating) + nrow(form_groups$nonrepeating) == 0L) {
